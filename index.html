@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#13161b">
+  <title>Online Compiler — C, C++ &amp; Java IDE</title>
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+  <!-- icon sprite -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <symbol id="i-play" viewBox="0 0 16 16"><path d="M4 2.4v11.2L13.2 8z" fill="currentColor"/></symbol>
+      <symbol id="i-files" viewBox="0 0 16 16"><path d="M3.5 1.8h5.6l3.4 3.4v9H3.5z M9 1.8v3.5h3.5" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/></symbol>
+      <symbol id="i-flow" viewBox="0 0 16 16"><path d="M2 2.5h4.5v3.5H2z M9.5 2.5H14v3.5H9.5z M5.75 10H10.25v3.5H5.75z M4.25 6v2h7.5V6 M8 8v2" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/></symbol>
+      <symbol id="i-terminal" viewBox="0 0 16 16"><path d="M1.8 2.8h12.4v10.4H1.8z M4.5 6l2.2 2-2.2 2 M8.2 10.2h3" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+      <symbol id="i-input" viewBox="0 0 16 16"><path d="M2 3.2h12v9.6H2z M5 8h6 M8.8 5.8 11 8l-2.2 2.2" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+      <symbol id="i-trash" viewBox="0 0 16 16"><path d="M2.8 4h10.4 M6 4V2.4h4V4 M4.2 4l.7 9.6h6.2l.7-9.6 M6.7 6.5v5 M9.3 6.5v5" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+      <symbol id="i-save" viewBox="0 0 16 16"><path d="M2.8 2h8.4l2 2v10H2.8z M5 2v3.8h5.2V2 M5 14v-4h6v4" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/></symbol>
+      <symbol id="i-history" viewBox="0 0 16 16"><path d="M2.4 8a5.6 5.6 0 1 0 1.8-4.1 M2.2 2.2v3.4h3.4 M8 4.8V8l2.2 1.4" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+      <symbol id="i-user" viewBox="0 0 16 16"><path d="M8 7.6a2.9 2.9 0 1 0 0-5.8 2.9 2.9 0 0 0 0 5.8z M2.4 14.4a5.6 5.6 0 0 1 11.2 0" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></symbol>
+      <symbol id="i-bolt" viewBox="0 0 16 16"><path d="M9.2 1.6 3.4 9h4.3l-.9 5.4L12.6 7H8.3z" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/></symbol>
+      <symbol id="i-copy" viewBox="0 0 16 16"><path d="M5.5 5.5h8v8.7h-8z M3 10.5V1.8h8" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/></symbol>
+      <symbol id="i-format" viewBox="0 0 16 16"><path d="M2.5 3.5h11 M4.5 6.5h9 M4.5 9.5h7 M2.5 12.5h11" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></symbol>
+      <symbol id="i-expand" viewBox="0 0 16 16"><path d="M9.5 2.5h4v4 M6.5 13.5h-4v-4 M13.5 2.5 9 7 M2.5 13.5 7 9" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+      <symbol id="i-close" viewBox="0 0 16 16"><path d="M3.5 3.5l9 9M12.5 3.5l-9 9" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></symbol>
+      <symbol id="i-menu" viewBox="0 0 16 16"><path d="M2.5 4h11 M2.5 8h11 M2.5 12h11" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></symbol>
+      <symbol id="i-spinner" viewBox="0 0 16 16"><circle cx="8" cy="8" r="5.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-dasharray="22 12" stroke-linecap="round"/></symbol>
+    </defs>
+  </svg>
+
+  <!-- ============================ top navigation ============================ -->
+  <header class="titlebar">
+    <div class="tb-left">
+      <button class="icon-btn only-narrow" id="btnMenu" aria-label="Open explorer" title="Explorer"><svg class="ico"><use href="#i-menu"/></svg></button>
+      <div class="brand" title="Online Compiler">
+        <span class="logo" aria-hidden="true">&lt;/&gt;</span>
+        <span class="brand-name">Online Compiler</span>
+      </div>
+      <div class="seg" id="langSeg" role="radiogroup" aria-label="Programming language">
+        <button type="button" role="radio" data-lang="c" aria-checked="true"><span class="dot dot-c"></span>C</button>
+        <button type="button" role="radio" data-lang="cpp" aria-checked="false"><span class="dot dot-cpp"></span>C++</button>
+        <button type="button" role="radio" data-lang="java" aria-checked="false"><span class="dot dot-java"></span>Java</button>
+      </div>
+      <label class="sr-only" for="language">Language</label>
+      <select id="language" class="sr-only" tabindex="-1">
+        <option value="c">C</option>
+        <option value="cpp">C++</option>
+        <option value="java">Java</option>
+      </select>
+    </div>
+
+    <div class="tb-actions">
+      <button class="btn run" id="btnCompile" title="Compile and execute program">
+        <svg class="ico ico-run"><use href="#i-play"/></svg>
+        <svg class="ico ico-spin" hidden><use href="#i-spinner"/></svg>
+        <span class="lbl">Compile &amp; Run</span>
+      </button>
+      <button class="btn secondary" id="btnAnalyze" title="Run lexical, syntax, semantic, and intermediate-code analysis">
+        <svg class="ico"><use href="#i-flow"/></svg>
+        <span class="lbl">Analyze</span>
+      </button>
+      <button class="btn ghost" id="btnClear" title="Clear editor, input, and results">
+        <svg class="ico"><use href="#i-trash"/></svg>
+        <span class="lbl">Clear</span>
+      </button>
+    </div>
+
+    <div class="tb-right account" id="account">
+      <span class="avatar" id="userAvatar" hidden aria-hidden="true"></span>
+      <span id="userLabel" class="user-label"></span>
+      <button class="btn small secondary" id="btnLogin"><svg class="ico"><use href="#i-user"/></svg><span class="lbl">Sign in</span></button>
+      <button class="btn small ghost" id="btnLogout" hidden>Sign out</button>
+    </div>
+  </header>
+
+  <!-- ============================ workbench ============================ -->
+  <div class="workbench" id="workbench">
+    <nav class="activitybar" aria-label="Workspace views">
+      <button class="act active" id="actExplorer" title="Explorer" aria-label="Toggle explorer" aria-pressed="true"><svg class="ico"><use href="#i-files"/></svg></button>
+      <button class="act active" id="actPanel" title="Input &amp; Output workspace" aria-label="Toggle input and output workspace" aria-pressed="true"><svg class="ico"><use href="#i-terminal"/></svg></button>
+      <button class="act active" id="actAnalysis" title="Compiler analysis" aria-label="Toggle compiler analysis" aria-pressed="true"><svg class="ico"><use href="#i-flow"/></svg></button>
+      <span class="grow"></span>
+      <button class="act" id="actAccount" title="Account" aria-label="Account"><svg class="ico"><use href="#i-user"/></svg></button>
+    </nav>
+
+    <aside class="sidebar" id="sidebar" aria-label="Explorer">
+      <div class="side-head">
+        <span>EXPLORER</span>
+        <button class="icon-btn only-narrow" id="btnCloseDrawer" aria-label="Close explorer" title="Close"><svg class="ico"><use href="#i-close"/></svg></button>
+      </div>
+      <div class="side-scroll">
+        <details class="side-sec" open>
+          <summary>Example Programs</summary>
+          <ul class="tree" id="exampleList" aria-label="Example programs"></ul>
+        </details>
+        <details class="side-sec" id="secWorkspace" open>
+          <summary>My Workspace</summary>
+          <div class="tree">
+            <button class="tree-item" id="btnPrograms" hidden><svg class="ico"><use href="#i-files"/></svg>Saved programs</button>
+            <button class="tree-item" id="btnHistory" hidden><svg class="ico"><use href="#i-history"/></svg>Compilation history</button>
+            <p class="side-note" id="workspaceNote">Sign in to save programs and keep your compilation history.</p>
+          </div>
+        </details>
+      </div>
+    </aside>
+    <div class="backdrop" id="backdrop" hidden></div>
+
+    <main class="main" id="main">
+      <!-- ---------- editor + I/O workspace column ---------- -->
+      <section class="editor-col" id="editorCol" aria-label="Code workspace">
+        <div class="editor-tabs">
+          <div class="file-tab" id="fileTab" title="Current file">
+            <span class="lang-dot dot-c" id="fileDot"></span>
+            <span id="fileName">main.c</span>
+          </div>
+          <span class="tabs-fill"></span>
+          <div class="tab-actions">
+            <input type="text" id="programTitle" placeholder="Program title" maxlength="100" aria-label="Program title" hidden>
+            <button class="btn small secondary" id="btnSave" title="Save program" hidden><svg class="ico"><use href="#i-save"/></svg><span class="lbl">Save</span></button>
+            <button class="btn small ghost" id="btnFormat" title="Format indentation"><svg class="ico"><use href="#i-format"/></svg><span class="lbl">Format</span></button>
+            <span class="zoom" role="group" aria-label="Editor font size">
+              <button class="icon-btn" id="btnZoomOut" title="Decrease font size" aria-label="Decrease font size">A<small>&minus;</small></button>
+              <span class="zoom-readout" id="fontSizeLabel" title="Current font size">14px</span>
+              <button class="icon-btn" id="btnZoomIn" title="Increase font size" aria-label="Increase font size">A<small>+</small></button>
+            </span>
+          </div>
+        </div>
+
+        <div id="editor" class="editor"></div>
+
+        <div class="splitter h" id="splitPanel" role="separator" aria-orientation="horizontal" aria-label="Resize input and output workspace" tabindex="0" title="Drag to resize — double-click to reset"></div>
+
+        <!-- ---------- clearly separated Input & Output workspace ---------- -->
+        <section class="bottom" id="bottomPanel" aria-label="Input and output workspace">
+          <div class="io-card io-in">
+            <div class="pane-head">
+              <span class="pane-title"><svg class="ico"><use href="#i-input"/></svg>INPUT</span>
+              <span class="hint">Pre-supplied stdin</span>
+              <span class="tabs-fill"></span>
+              <span class="io-meta" id="stdinMeta">Empty</span>
+              <button class="btn small ghost pane-btn" id="btnPromptIn" title="Open guided input prompt window" aria-label="Open guided input prompt window">
+                <svg class="ico"><use href="#i-terminal"/></svg><span class="lbl">Prompts</span>
+              </button>
+              <button class="btn small ghost pane-btn" id="btnClearIn" title="Clear input" aria-label="Clear input">
+                <svg class="ico"><use href="#i-trash"/></svg><span class="lbl">Clear</span>
+              </button>
+            </div>
+            <textarea id="stdin" class="stdin" spellcheck="false" aria-label="Program input" placeholder="Enter program input here before clicking Compile &amp; Run.&#10;Supports multiple lines and space-separated values (scanf, getchar, fgets, cin, getline, Scanner)."></textarea>
+          </div>
+
+          <div class="splitter v io-divider" id="splitIo" role="separator" aria-orientation="vertical" aria-label="Resize input and output" tabindex="0" title="Drag to resize — double-click to reset"></div>
+
+          <div class="io-card io-out">
+            <div class="pane-head tabs-head">
+              <div class="ptabs" role="tablist" id="ioTabs">
+                <button role="tab" data-io="output" class="active" aria-selected="true">OUTPUT <span class="badge" id="outBadge"></span></button>
+                <button role="tab" data-io="problems" aria-selected="false">PROBLEMS <span class="badge" id="errBadge"></span></button>
+              </div>
+              <span class="tabs-fill"></span>
+              <button class="btn small ghost pane-btn" id="btnCopyOut" title="Copy output" aria-label="Copy output">
+                <svg class="ico"><use href="#i-copy"/></svg><span class="lbl">Copy</span>
+              </button>
+              <button class="btn small ghost pane-btn" id="btnClearOut" title="Clear output" aria-label="Clear output">
+                <svg class="ico"><use href="#i-trash"/></svg><span class="lbl">Clear</span>
+              </button>
+            </div>
+            <pre id="output" class="console" aria-live="polite" tabindex="0"><span class="muted">Click "Compile &amp; Run" to execute your program and view output here.</span></pre>
+            <div id="errors" class="errors" hidden><p class="muted">No errors or warnings.</p></div>
+          </div>
+        </section>
+      </section>
+
+      <div class="splitter v" id="splitAnalysis" role="separator" aria-orientation="vertical" aria-label="Resize analysis panel" tabindex="0" title="Drag to resize — double-click to reset"></div>
+
+      <!-- ---------- collapsible compiler analysis ---------- -->
+      <section class="analysis phases" id="analysisPanel" aria-label="Compiler analysis">
+        <div class="an-head">
+          <span>COMPILER ANALYSIS</span>
+          <span class="tabs-fill"></span>
+          <button class="icon-btn" id="btnMaxAnalysis" title="Maximize / restore analysis" aria-label="Maximize analysis panel"><svg class="ico"><use href="#i-expand"/></svg></button>
+          <button class="icon-btn" id="btnCloseAnalysis" title="Collapse analysis panel" aria-label="Collapse analysis panel"><svg class="ico"><use href="#i-close"/></svg></button>
+        </div>
+
+        <div class="tabs main-tabs" role="tablist" id="phaseTabs">
+          <button role="tab" data-tab="lexical" class="active" aria-selected="true"><span class="step">1</span>Lexical <span class="badge" id="bLexical"></span></button>
+          <button role="tab" data-tab="syntax" aria-selected="false"><span class="step">2</span>Syntax <span class="badge" id="bSyntax"></span></button>
+          <button role="tab" data-tab="semantic" aria-selected="false"><span class="step">3</span>Semantic <span class="badge" id="bSemantic"></span></button>
+          <button role="tab" data-tab="ir" aria-selected="false"><span class="step">4</span><span>Intermediate<span class="x-long"> code</span></span></button>
+        </div>
+
+        <div class="an-body">
+          <div class="tabpane active" id="pane-lexical">
+            <div class="tabs sub-tabs" role="tablist" id="lexTabs">
+              <button role="tab" data-sub="source" class="active">Source Code</button>
+              <button role="tab" data-sub="tokens">Tokens <span class="badge" id="bTokens"></span></button>
+              <button role="tab" data-sub="symbols">Symbol Table <span class="badge" id="bSymbols"></span></button>
+              <button role="tab" data-sub="lexerrors">Lexical Errors <span class="badge" id="bLexErr"></span></button>
+            </div>
+            <div class="subpane active" id="sub-source"><p class="muted">Run Compile &amp; Run or Analyze to see results.</p></div>
+            <div class="subpane" id="sub-tokens"></div>
+            <div class="subpane" id="sub-symbols"></div>
+            <div class="subpane" id="sub-lexerrors"></div>
+          </div>
+          <div class="tabpane" id="pane-syntax"><p class="muted">Run Compile &amp; Run or Analyze to see the abstract syntax tree.</p></div>
+          <div class="tabpane" id="pane-semantic"><p class="muted">Run Compile &amp; Run or Analyze to see semantic checks and the scoped symbol table.</p></div>
+          <div class="tabpane" id="pane-ir"><p class="muted">Run Compile &amp; Run or Analyze to see the three-address code.</p></div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- ============================ status bar ============================ -->
+  <footer class="statusbar" id="statusbar">
+    <span class="sb-item sb-msg"><svg class="ico"><use href="#i-bolt"/></svg><span id="statusLine" role="status">Ready</span></span>
+    <span class="tabs-fill"></span>
+    <span class="sb-item" id="cursorPos">Ln 1, Col 1</span>
+    <span class="sb-item hide-narrow">Spaces: 4</span>
+    <span class="sb-item hide-narrow">UTF-8</span>
+    <span class="sb-item" id="sbLang">C</span>
+    <span class="sb-item hide-narrow" id="sbMode" title="Execution mode"></span>
+  </footer>
+
+  <!-- ============================ dialogs ============================ -->
+  <dialog id="authDialog" aria-label="Sign in">
+    <form method="dialog" class="dlg" id="authForm" autocomplete="on">
+      <div class="dlg-title">Account</div>
+      <div class="tabs sub-tabs"><button type="button" data-mode="login" class="active">Sign in</button><button type="button" data-mode="register">Register</button></div>
+      <label>Username<input id="auUser" required autocomplete="username"></label>
+      <label id="auEmailRow" hidden>Email<input id="auEmail" type="email" autocomplete="email"></label>
+      <label>Password<input id="auPass" type="password" required minlength="8" autocomplete="current-password"></label>
+      <p class="form-error" id="auError" role="alert"></p>
+      <div class="dlg-actions"><button type="button" class="btn ghost" id="auCancel">Cancel</button><button class="btn primary" id="auSubmit">Sign in</button></div>
+    </form>
+  </dialog>
+
+  <dialog id="listDialog" aria-label="List">
+    <div class="dlg wide">
+      <div class="dlg-title" id="listTitle"></div>
+      <div id="listBody" class="list-body"></div>
+      <div class="dlg-actions"><button class="btn ghost" id="listClear" hidden>Clear history</button><button class="btn secondary" id="listClose">Close</button></div>
+    </div>
+  </dialog>
+
+  <dialog id="inputPromptDialog" aria-label="Program input">
+    <form method="dialog" class="dlg" id="inputPromptForm">
+      <div class="dlg-head">
+        <div class="dlg-title">Program Input</div>
+        <div class="tabs sub-tabs dlg-mode-tabs" id="promptModeTabs">
+          <button type="button" data-pmode="guided" class="active">Prompts</button>
+          <button type="button" data-pmode="raw">Raw Input</button>
+        </div>
+      </div>
+      <p class="dlg-desc" id="promptDesc">Enter your program's inputs below (numbers, names, strings, or characters). Output will appear in the OUTPUT panel after running.</p>
+      <div id="promptGuidedBox" class="prompt-list"></div>
+      <textarea id="promptStdin" class="dlg-textarea" spellcheck="false" rows="5" hidden placeholder="Enter any input values here (strings, numbers, or multiple lines)&#10;Example:&#10;Alice&#10;25"></textarea>
+      <p class="dlg-hint">Pre-supplied stdin is sent to the program from the start of execution and synced with the INPUT panel.</p>
+      <div class="dlg-actions">
+        <button type="button" class="btn ghost" id="promptCancel">Cancel</button>
+        <button type="submit" class="btn run" id="promptRun">Run Program</button>
+      </div>
+    </form>
+  </dialog>
+
+  <noscript><p style="padding:16px;color:#ccc">This application needs JavaScript.</p></noscript>
+  <script src="assets/js/editor.js"></script>
+  <script src="assets/js/render.js"></script>
+  <script src="assets/js/app.js"></script>
+</body>
+</html>
